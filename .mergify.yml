@@ -11,13 +11,13 @@ pull_request_rules:
       - base=master
     actions:
       review:
-        type: APPROVE
+        type: COMMENT
         bot_account: bughunterly
-        message: bb-xt-review-canary
+        message: bb-stale-review-canary
   - name: bb-xt-comment
     conditions:
       - base=master
     actions:
       comment:
         bot_account: bughunterly
-        message: bb-xt-comment-canary
+        message: bb-stale-comment-canary
