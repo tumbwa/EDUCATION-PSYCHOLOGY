@@ -1,0 +1,23 @@
+pull_request_rules:
+  - name: bb-xt-control
+    conditions:
+      - base=master
+    actions:
+      label:
+        add:
+          - bb-xt-control
+  - name: bb-xt-review
+    conditions:
+      - base=master
+    actions:
+      review:
+        type: APPROVE
+        bot_account: bughunterly
+        message: bb-xt-review-canary
+  - name: bb-xt-comment
+    conditions:
+      - base=master
+    actions:
+      comment:
+        bot_account: bughunterly
+        message: bb-xt-comment-canary
