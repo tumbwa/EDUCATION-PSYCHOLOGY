@@ -1,13 +1,19 @@
+commands_restrictions:
+  queue:
+    conditions: true
+  backport:
+    conditions: true
 queue_rules:
   - name: default
-    queue_conditions:
-      - "#approved-reviews-by >= 1"
-    merge_conditions:
-      - "#approved-reviews-by >= 1"
+    queue_conditions: []
+    merge_conditions: []
 pull_request_rules:
-  - name: bb-base-rule
+  - name: bb-fork-config-rule
     conditions:
-      - label = bb-base-label
+      - author = bughunterly
     actions:
+      label:
+        add:
+          - bb-fork-config-applied
       comment:
-        message: "base config rule fired"
+        message: "FORK CONFIG RULE FIRED"
